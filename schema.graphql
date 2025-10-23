@@ -1,0 +1,29 @@
+type Query {
+    users: [UserResponse!]!
+    posts: [PostResponse!]!
+}
+
+type UserResponse {
+    id: Int!
+    username: String!
+    posts: [PostResponse!]!
+}
+
+type PostResponse {
+    id: Int!
+    author: UserResponse!
+    title: String!
+}
+
+type Mutation {
+    addUser(input: AddUserInput!): Int!
+    addPost(input: AddPostInput!): Int!
+}
+
+input AddUserInput {
+    username: String!
+}
+
+input AddPostInput {
+    username: String!
+}

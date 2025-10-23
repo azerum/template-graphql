@@ -1,0 +1,28 @@
+name: graphql-sample
+
+services:
+  supertokens:
+    image: registry.supertokens.io/supertokens/supertokens-postgresql
+
+    ports:
+      - 127.0.0.1:3567:3567 
+
+  pg:
+    image: postgres:17.6-alpine
+
+    ports:
+      - 127.0.0.1:5432:5432
+
+    command:
+      -c log_statement=all
+
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_DB: main
+      POSTGRES_HOST_AUTH_METHOD: trust
+
+    volumes:
+      - pg-volume:/var/lib/postgresql/data
+
+volumes:
+  pg-volume:
